@@ -1,16 +1,14 @@
 import { Metadata } from 'next';
 import { CheckCircle, Fingerprint, Users, Clock, Shield } from 'lucide-react';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Biometric Attendance Systems in Pune - Fingerprint & Face Recognition',
   description: 'Professional biometric attendance systems in Pune. Fingerprint and face recognition technology for accurate time tracking and workforce management.',
   keywords: 'biometric attendance Pune, fingerprint attendance, face recognition, time tracking, workforce management',
-  openGraph: {
-    title: 'Biometric Attendance Systems in Pune - Fingerprint & Face Recognition',
-    description: 'Professional biometric attendance systems in Pune. Fingerprint and face recognition technology for accurate time tracking.',
-  },
-};
+  path: '/biometric-attendance',
+});
 
 export default function BiometricAttendancePage() {
   return (
