@@ -1,16 +1,14 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import { CheckCircle, Award, Users, Clock, Shield, Target } from 'lucide-react';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'About Us - Chaukanna By Shri CCTV & Home Automation Services Services in Pune',
   description: 'Learn about Chaukanna, Pune\'s trusted CCTV and home automation service provider. 8+ years experience, 5000+ happy customers, 24/7 support.',
   keywords: 'about chaukanna, CCTV company Pune, home automation experts, security services Pune, company history',
-  openGraph: {
-    title: 'About Us - Chaukanna By Shri CCTV & Home Automation Services Services in Pune',
-    description: 'Learn about Chaukanna, Pune\'s trusted CCTV and home automation service provider. 8+ years experience, 5000+ happy customers, 24/7 support.',
-  },
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   const stats = [
