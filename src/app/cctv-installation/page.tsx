@@ -3,16 +3,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle, ArrowRight, Shield, Camera, Smartphone, Clock } from 'lucide-react';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'CCTV Installation Services in Pune - Professional Camera Setup',
   description: 'Professional CCTV camera installation services in Pune. HD & 4K cameras, night vision, remote monitoring, mobile app integration. Free consultation & quote.',
   keywords: 'CCTV installation Pune, security cameras, HD cameras, 4K CCTV, night vision cameras, remote monitoring, mobile app CCTV',
-  openGraph: {
-    title: 'CCTV Installation Services in Pune - Professional Camera Setup',
-    description: 'Professional CCTV camera installation services in Pune. HD & 4K cameras, night vision, remote monitoring, mobile app integration.',
-  },
-};
+  path: '/cctv-installation',
+});
 
 export default function CCTVInstallationPage() {
   const features = [
