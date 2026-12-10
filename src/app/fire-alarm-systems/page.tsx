@@ -1,16 +1,14 @@
 import { Metadata } from 'next';
 import { CheckCircle, Flame, Shield, AlertTriangle, Phone } from 'lucide-react';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Fire Alarm Systems Installation in Pune - Professional Fire Safety Solutions',
   description: 'Professional fire alarm system installation in Pune. Smoke detectors, heat sensors, manual call points, and emergency lighting. Compliance with fire safety standards.',
   keywords: 'fire alarm systems Pune, fire safety installation, smoke detectors, heat sensors, emergency lighting, fire compliance',
-  openGraph: {
-    title: 'Fire Alarm Systems Installation in Pune - Professional Fire Safety Solutions',
-    description: 'Professional fire alarm system installation in Pune. Smoke detectors, heat sensors, manual call points, and emergency lighting.',
-  },
-};
+  path: '/fire-alarm-systems',
+});
 
 export default function FireAlarmSystemsPage() {
   const features = [
