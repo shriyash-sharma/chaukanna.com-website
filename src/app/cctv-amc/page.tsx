@@ -1,16 +1,14 @@
 import { Metadata } from 'next';
 import { CheckCircle, Shield, Clock, Wrench, Phone } from 'lucide-react';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'CCTV AMC Services in Pune - Annual Maintenance Contract',
   description: 'Professional CCTV AMC services in Pune. Regular maintenance, repairs, software updates, and 24/7 support for your CCTV systems. Starting from ₹3,000/year.',
   keywords: 'CCTV AMC Pune, CCTV maintenance, annual maintenance contract, CCTV repair, system health check, 24/7 support',
-  openGraph: {
-    title: 'CCTV AMC Services in Pune - Annual Maintenance Contract',
-    description: 'Professional CCTV AMC services in Pune. Regular maintenance, repairs, software updates, and 24/7 support for your CCTV systems.',
-  },
-};
+  path: '/cctv-amc',
+});
 
 export default function CCTVAMCPage() {
   const amcFeatures = [
