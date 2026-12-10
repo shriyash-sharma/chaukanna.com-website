@@ -1,11 +1,13 @@
 import { Metadata } from 'next';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Public Address Systems in Pune - PA Systems for Commercial Buildings',
   description: 'Professional public address systems in Pune. PA systems for schools, malls, offices, and commercial buildings with crystal clear audio.',
   keywords: 'public address systems Pune, PA systems, commercial audio, announcement systems',
-};
+  path: '/public-address-systems',
+});
 
 export default function PublicAddressSystemsPage() {
   return (
