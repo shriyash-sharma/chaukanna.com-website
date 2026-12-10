@@ -2,12 +2,14 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 import { services } from '@/data/services';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Our Services - CCTV Installation, AMC, Fire Alarm Systems & More',
   description: 'Comprehensive security and automation services in Pune. CCTV installation, AMC, fire alarm systems, biometric attendance, smart home automation, and more.',
   keywords: 'CCTV services Pune, fire alarm installation, biometric systems, smart home automation, access control, video door phone',
-};
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (
