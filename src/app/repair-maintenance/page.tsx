@@ -1,11 +1,13 @@
 import { Metadata } from 'next';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Repair & Maintenance Services in Pune - CCTV & Security Systems',
   description: 'Expert repair and maintenance services for CCTV, access control, and security systems in Pune. Same-day service available.',
   keywords: 'CCTV repair Pune, security system maintenance, system troubleshooting, emergency repairs',
-};
+  path: '/repair-maintenance',
+});
 
 export default function RepairMaintenancePage() {
   return (
