@@ -1,15 +1,13 @@
 import { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Contact Us - Get Free Quote for By Shri CCTV & Home Automation Services Services',
   description: 'Contact Chaukanna for free consultation and quotes on CCTV installation, home automation, fire alarm systems, and more. Call +91 88886 96046 or visit our Pune office.',
   keywords: 'contact chaukanna, CCTV quote Pune, home automation consultation, security services contact, Pune office',
-  openGraph: {
-    title: 'Contact Us - Get Free Quote for By Shri CCTV & Home Automation Services Services',
-    description: 'Contact Chaukanna for free consultation and quotes on CCTV installation, home automation, fire alarm systems, and more.',
-  },
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return <ContactForm />;
