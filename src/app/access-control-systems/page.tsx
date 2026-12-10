@@ -1,11 +1,13 @@
 import { Metadata } from 'next';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Access Control Systems in Pune - Card & Biometric Entry Solutions',
   description: 'Professional access control systems in Pune. Card readers, biometric access, visitor management, and secure entry solutions.',
   keywords: 'access control Pune, card readers, biometric access, visitor management, secure entry',
-};
+  path: '/access-control-systems',
+});
 
 export default function AccessControlSystemsPage() {
   return (
