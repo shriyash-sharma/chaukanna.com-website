@@ -92,31 +92,6 @@ export const METADATA_ICONS = {
 };
 
 /**
- * Schema.org Organization JSON-LD payload.
- */
-export const ORGANIZATION_JSON_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE.legalName,
-  alternateName: SITE.name,
-  url: SITE.url,
-  logo: STRUCTURED_DATA_LOGO,
-  image: STRUCTURED_DATA_LOGO,
-  description: SITE.description,
-  email: SITE.email,
-  telephone: SITE.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SITE.address.street,
-    addressLocality: SITE.address.locality,
-    addressRegion: SITE.address.region,
-    postalCode: SITE.address.postalCode,
-    addressCountry: SITE.address.country,
-  },
-  sameAs: [] as string[],
-} as const;
-
-/**
  * External integrations — env-driven so the same code ships across envs.
  *
  * NEXT_PUBLIC_GOOGLE_REVIEW_URL  — Full Google Business Profile review link
@@ -142,11 +117,40 @@ export const GSC_VERIFICATION: string =
  * Public Google rating snapshot — sourced from the verified GBP listing
  * "Shri Electronics – CCTV And Security Systems Supplier And Installation
  * Services, Wagholi". Update these as the listing changes. Used in the
- * trust strip on /reviews and may also seed AggregateRating schema later.
+ * trust strip on /reviews and also seeds AggregateRating schema below.
  */
 export const GOOGLE_RATING = {
   value: 4.8,
   count: 184,
 } as const;
 
-
+/**
+ * Schema.org Organization JSON-LD payload.
+ *
+ * `sameAs` links this entity to its verified Google Business Profile so
+ * search engines can connect reviews/ratings to the right entity. Add more
+ * verified profile URLs here (Facebook/Instagram/LinkedIn) once those
+ * accounts are live — the Footer currently links social icons to '#'
+ * placeholders, so only the real, verified GBP link is listed for now.
+ */
+export const ORGANIZATION_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.legalName,
+  alternateName: SITE.name,
+  url: SITE.url,
+  logo: STRUCTURED_DATA_LOGO,
+  image: STRUCTURED_DATA_LOGO,
+  description: SITE.description,
+  email: SITE.email,
+  telephone: SITE.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.locality,
+    addressRegion: SITE.address.region,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  },
+  sameAs: [GOOGLE_PROFILE_URL] as string[],
+} as const;
