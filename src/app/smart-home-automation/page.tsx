@@ -1,16 +1,14 @@
 import { Metadata } from 'next';
 import { CheckCircle, Home, Smartphone, Wifi, Shield, Lightbulb } from 'lucide-react';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Smart Home Automation in Pune - Complete Home Control Solutions',
   description: 'Transform your home with smart automation. Control lighting, security, climate, and appliances from anywhere. Professional smart home installation in Pune.',
   keywords: 'smart home automation Pune, home automation, smart lighting, smart security, IoT devices, home control',
-  openGraph: {
-    title: 'Smart Home Automation in Pune - Complete Home Control Solutions',
-    description: 'Transform your home with smart automation. Control lighting, security, climate, and appliances from anywhere.',
-  },
-};
+  path: '/smart-home-automation',
+});
 
 export default function SmartHomeAutomationPage() {
   const features = [
