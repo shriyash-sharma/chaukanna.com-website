@@ -3,12 +3,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { getAllBlogPosts } from '@/data/blogPosts';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Blog - By Shri CCTV & Home Automation Services Tips, Guides & News',
   description: 'Expert insights on CCTV installation, home automation, security systems, and maintenance tips. Stay updated with the latest trends in security technology.',
   keywords: 'CCTV blog, home automation tips, security guides, maintenance advice, technology trends',
-};
+  path: '/blog',
+});
 
 export default function BlogPage() {
   const posts = getAllBlogPosts();
