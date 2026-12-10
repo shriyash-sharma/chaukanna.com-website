@@ -1,11 +1,13 @@
 import { Metadata } from 'next';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Video Door Phone Systems in Pune - Smart Intercom Solutions',
   description: 'Professional video door phone installation in Pune. HD video calling, mobile integration, and smart access control for modern homes.',
   keywords: 'video door phone Pune, smart intercom, door phone installation, mobile integration',
-};
+  path: '/video-door-phone',
+});
 
 export default function VideoDoorPhonePage() {
   return (
