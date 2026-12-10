@@ -168,8 +168,19 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-gray-400 text-sm">
-              © {currentYear} Chaukanna By Shri CCTV & Home Automation Services Services. All rights reserved.
+            <div className="text-gray-400 text-sm text-center md:text-left">
+              <p>© {currentYear} Chaukanna By Shri CCTV & Home Automation Services Services. All rights reserved.</p>
+              <p className="text-gray-500 text-xs mt-1">
+                Website by{' '}
+                <a
+                  href="https://shriyashsharma.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-orange-400 transition-colors"
+                >
+                  Shriyash Sharma
+                </a>
+              </p>
             </div>
             <div className="flex space-x-6 text-sm">
               <Link href="/privacy-policy" className="text-gray-400 hover:text-orange-400 transition-colors">
