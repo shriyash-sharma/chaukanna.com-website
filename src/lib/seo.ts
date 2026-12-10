@@ -11,6 +11,8 @@ import {
   BRAND_ASSETS,
   SOCIAL_SHARE_IMAGE,
   STRUCTURED_DATA_LOGO,
+  GOOGLE_PROFILE_URL,
+  GOOGLE_RATING,
 } from './branding';
 
 type BuildMetadataInput = {
@@ -145,7 +147,18 @@ export const LOCAL_BUSINESS_SCHEMA = {
       closes: '17:00',
     },
   ],
-  sameAs: [] as string[],
+  // Real, verified Google Business Profile — connects this entity to its
+  // public reviews/ratings rather than leaving sameAs empty.
+  sameAs: [GOOGLE_PROFILE_URL] as string[],
+  // Sourced from the same verified GBP listing as GOOGLE_RATING in
+  // branding.ts — keep both in sync when the listing's rating changes.
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: GOOGLE_RATING.value,
+    reviewCount: GOOGLE_RATING.count,
+    bestRating: 5,
+    worstRating: 1,
+  },
 };
 
 export function buildServiceSchema(args: {
