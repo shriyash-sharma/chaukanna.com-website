@@ -4,10 +4,12 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react';
-import { PROJECTS, getProjectBySlug, isPlaceholderImage } from '@/data/projects';
+import { PROJECTS, getProjectBySlug, isPlaceholderImage, projectLocationLabel } from '@/data/projects';
+import { getInstallationPhoto, projectOgImage } from '@/data/installations';
 import {
   buildMetadata,
   buildBreadcrumbSchema,
+  buildImageGallerySchema,
 } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CTAButtons from '@/components/CTAButtons';
@@ -33,12 +35,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       noIndex: true,
     });
   }
+  const og = projectOgImage(project.slug);
+  const photo = getInstallationPhoto(project.image);
   return buildMetadata({
-    title: `${project.title} — Chaukanna Project`,
-    description: `${project.problem} See how Chaukanna solved it in ${project.area}, ${project.city}.`,
+    title: project.title,
+    description:
+      project.summary ??
+      `${project.problem} See how Chaukanna handled it in ${projectLocationLabel(project)}.`,
     path: `/projects/${project.slug}`,
     type: 'article',
-    image: project.image,
+    publishedTime: project.publishedAt,
+    image: og?.src ?? project.image,
+    imageAlt: og?.alt ?? project.imageAlt ?? project.title,
+    imageWidth: og?.width ?? photo?.width ?? 1024,
+    imageHeight: og?.height ?? photo?.height ?? 1024,
   });
 }
 
@@ -55,6 +65,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const related = PROJECTS.filter(
     (p) => p.slug !== project.slug && p.category === project.category,
   ).slice(0, 3);
+
+  const galleryPhotos = (project.gallery ?? [])
+    .filter((src) => src !== project.image)
+    .map((src) => getInstallationPhoto(src))
+    .filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
+
+  const heroPhoto = getInstallationPhoto(project.image);
+  const heroAlt = project.imageAlt ?? heroPhoto?.alt ?? project.title;
+  const schemaPhotos = [
+    ...(heroPhoto ? [heroPhoto] : []),
+    ...galleryPhotos,
+  ];
 
   return (
     <>
@@ -78,6 +100,22 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           ),
         }}
       />
+      {schemaPhotos.length > 0 && (
+        <Script
+          id={`project-gallery-${project.slug}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              buildImageGallerySchema({
+                name: project.title,
+                description: project.summary ?? project.problem,
+                path: `/projects/${project.slug}`,
+                images: schemaPhotos,
+              }),
+            ),
+          }}
+        />
+      )}
       <div className="bg-gray-50 min-h-screen pb-16">
         <Breadcrumbs items={breadcrumbs} />
 
@@ -86,28 +124,61 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <header className="mb-8">
             <div className="flex items-center text-sm text-gray-500 mb-3">
               <MapPin className="w-4 h-4 mr-1" aria-hidden />
-              {project.area}, {project.city} · {project.propertyType}
+              {projectLocationLabel(project)} · {project.propertyType}
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 leading-tight">
               {project.title}
             </h1>
           </header>
 
-          {/* Hero image */}
-          <div className="relative aspect-[16/9] bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl overflow-hidden mb-10">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 800px"
-              className={
-                isPlaceholderImage(project.image)
-                  ? 'object-contain p-10'
-                  : 'object-cover'
-              }
-            />
-          </div>
+          <figure className="mb-10">
+            <div className="relative aspect-[4/3] bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl overflow-hidden">
+              <Image
+                src={project.image}
+                alt={heroAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 800px"
+                className={
+                  isPlaceholderImage(project.image)
+                    ? 'object-contain p-10'
+                    : 'object-cover'
+                }
+              />
+            </div>
+            {heroPhoto && (
+              <figcaption className="mt-2 text-sm text-gray-600">{heroPhoto.caption}</figcaption>
+            )}
+          </figure>
+
+          {galleryPhotos.length > 0 && (
+            <section className="mb-10" aria-labelledby={`gallery-${project.slug}`}>
+              <h2 id={`gallery-${project.slug}`} className="text-2xl font-bold text-gray-900 mb-4">
+                Installation photos
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none p-0 m-0">
+                {galleryPhotos.map((photo) => (
+                  <li key={photo.id}>
+                    <figure>
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-100">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 400px"
+                          className="object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                      <figcaption className="mt-2 text-sm text-gray-600 leading-snug">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Body */}
           <div className="space-y-8">
@@ -194,10 +265,26 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     <Link
                       key={r.slug}
                       href={`/projects/${r.slug}`}
-                      className="bg-white rounded-lg border border-gray-200 hover:border-orange-400 p-4 transition-colors"
+                      className="bg-white rounded-lg border border-gray-200 hover:border-orange-400 overflow-hidden transition-colors"
                     >
-                      <p className="text-xs text-gray-500 mb-1">{r.area}</p>
-                      <p className="font-semibold text-gray-900 text-sm leading-snug">{r.title}</p>
+                      <div className="relative aspect-[4/3] bg-orange-50">
+                        <Image
+                          src={r.image}
+                          alt={r.imageAlt ?? r.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 240px"
+                          className={
+                            isPlaceholderImage(r.image)
+                              ? 'object-contain p-6'
+                              : 'object-cover'
+                          }
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <p className="text-xs text-gray-500 mb-1">{projectLocationLabel(r)}</p>
+                        <p className="font-semibold text-gray-900 text-sm leading-snug">{r.title}</p>
+                      </div>
                     </Link>
                   ))}
                 </div>

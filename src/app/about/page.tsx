@@ -79,7 +79,7 @@ export default function AboutPage() {
                 About <span className="text-orange-600">Chaukanna</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                We are Pune's trusted partner for comprehensive security and automation solutions. 
+                We are Pune&apos;s trusted partner for comprehensive security and automation solutions. 
                 With over 5 years of experience, we have been protecting homes, offices, and 
                 commercial spaces across the city.
               </p>
@@ -127,12 +127,12 @@ export default function AboutPage() {
               <p className="mb-6">
                 Founded in 2019, Chaukanna By Shri CCTV & Home Automation Services Services began with a simple mission: 
                 to provide reliable, affordable, and cutting-edge security solutions to the people of Pune. 
-                What started as a small team of passionate technicians has grown into one of the city's 
+                What started as a small team of passionate technicians has grown into one of the city&apos;s 
                 most trusted security service providers.
               </p>
               <p className="mb-6">
                 Our journey began when our founder, Rajesh Kumar, recognized the growing need for 
-                professional security solutions in Pune's rapidly expanding residential and commercial 
+                professional security solutions in Pune&apos;s rapidly expanding residential and commercial 
                 sectors. With his extensive experience in security systems and a vision to make 
                 advanced security accessible to everyone, Chaukanna was born.
               </p>
@@ -290,7 +290,7 @@ export default function AboutPage() {
             Ready to Work With Us?
           </h2>
           <p className="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
-            Let's discuss your security needs and create a customized solution that fits your requirements and budget.
+            Let&apos;s discuss your security needs and create a customized solution that fits your requirements and budget.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

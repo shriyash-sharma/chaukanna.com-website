@@ -1,10 +1,12 @@
 /**
- * Project showcase data — anonymised real-world install patterns.
+ * Project showcase data.
  *
- * Customer names / building names are intentionally generic to respect privacy
- * and to avoid claiming endorsements that haven't been formally given.
- * Imagery uses brand placeholder until customer-provided photos are added.
+ * Photographed installs are labelled by industry only. Do not add customer
+ * names, personal names, or street addresses. Older written case notes still
+ * use the brand placeholder until a matching photo exists.
  */
+
+import { PHOTO } from '@/data/installations';
 
 export type ProjectCategory =
   | 'cctv'
@@ -27,11 +29,17 @@ export interface Project {
   scopeBullets: string[];
   outcome: string[];
   /**
-   * Primary project image. Use a real photo (≥1200x800, JPG/WEBP)
-   * in `/public/projects/`. Defaults to the brand placeholder.
+   * Primary project image. Real photos live in `/public/installations/`.
+   * Written case notes still use the brand placeholder.
    */
   image: string;
-  /** Optional gallery of additional photos (real photos only). */
+  /** Alt text for `image`. Falls back to the project title. */
+  imageAlt?: string;
+  /** Replaces "area, city" when the install is described by industry. */
+  locationLabel?: string;
+  /** Meta description. Falls back to the problem statement. */
+  summary?: string;
+  /** Optional gallery of additional photo paths (real photos only). */
   gallery?: string[];
   publishedAt: string;
 }
@@ -45,6 +53,10 @@ export function isPlaceholderImage(src: string): boolean {
 
 const IMG = PROJECT_PLACEHOLDER_IMAGE;
 
+export function projectLocationLabel(project: Pick<Project, 'locationLabel' | 'area' | 'city'>): string {
+  return project.locationLabel ?? `${project.area}, ${project.city}`;
+}
+
 export const PROJECT_CATEGORIES: { value: ProjectCategory; label: string }[] = [
   { value: 'cctv', label: 'CCTV Installations' },
   { value: 'fire-alarm', label: 'Fire Alarm Installations' },
@@ -54,6 +66,146 @@ export const PROJECT_CATEGORIES: { value: ProjectCategory; label: string }[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'specialty-cafe-commercial-hospitality-cctv',
+    title: 'Specialty café and commercial hospitality CCTV installation',
+    category: 'cctv',
+    serviceSlug: '/cctv-installation',
+    area: 'Pune',
+    city: 'Pune',
+    locationLabel: 'Specialty café & commercial hospitality · Pune',
+    propertyType: 'Commercial — Specialty café & hospitality',
+    summary:
+      'Specialty café CCTV in Pune: ceiling and counter dome cameras, mezzanine coverage, a storefront bullet camera, kitchen fire protection, and a wall-mounted NVR rack.',
+    problem:
+      'A two-level specialty café needed coverage of the counter, seating, mezzanine staircase, kitchen, and storefront without bulky cameras fighting the interior design.',
+    solution:
+      'White dome cameras sit at the ceiling, above the counter, on the mezzanine stair, and in an interior corner. A weatherproof bullet camera covers the storefront facade. In the kitchen, the dome camera shares the ceiling with a smoke detector line of sight, an automatic fire extinguisher, and the exhaust hood. Recording and PoE power live in a lockable wall cabinet.',
+    servicesUsed: ['CCTV Installation', 'Structured cabling', 'Fire safety coordination'],
+    scopeBullets: [
+      'Ceiling, counter, mezzanine, and corner dome cameras',
+      'Weatherproof outdoor bullet camera on the storefront facade',
+      'Kitchen dome camera beside a ceiling fire extinguisher and exhaust hood',
+      'Smoke detector positioned with the counter camera',
+      'Wall-mounted cabinet with a PoE switch, PDU, and network video recorder',
+    ],
+    outcome: [
+      'Counter, seating, staircase, kitchen, and storefront each have a camera angle',
+      'Dome cameras follow the track lighting and timber interior',
+      'Recorder and PoE switch are kept in a lockable wall cabinet',
+    ],
+    image: PHOTO.twoLevel.src,
+    imageAlt: PHOTO.twoLevel.alt,
+    gallery: [
+      PHOTO.twoLevel.src,
+      PHOTO.ceilingDome.src,
+      PHOTO.counterDome.src,
+      PHOTO.mezzanine.src,
+      PHOTO.cornerDome.src,
+      PHOTO.storefront.src,
+      PHOTO.kitchen.src,
+      PHOTO.commercialRack.src,
+    ],
+    publishedAt: '2026-12-08',
+  },
+  {
+    slug: 'enterprise-logistics-warehouse-cctv',
+    title: 'Enterprise logistics and fulfillment warehouse CCTV',
+    category: 'cctv',
+    serviceSlug: '/cctv-installation',
+    area: 'Pune',
+    city: 'Pune',
+    locationLabel: 'Enterprise logistics & e-commerce fulfillment · Pune',
+    propertyType: 'Industrial — Logistics & fulfillment warehouse',
+    summary:
+      'Warehouse CCTV for a logistics fulfillment floor: overhead bullet cameras on galvanized cable trays and a 24-channel live view of the aisles.',
+    problem:
+      'A large logistics and e-commerce fulfillment floor needed clear views of racking aisles and packing stations from a single monitoring point.',
+    solution:
+      'Industrial bullet cameras are mounted on overhead perforated galvanized cable trays, including a twin pair looking down the fulfillment floor. A 24-channel display shows the live aisle and packing views together.',
+    servicesUsed: ['CCTV Installation', 'Network design', 'Monitoring setup'],
+    scopeBullets: [
+      'Twin overhead bullet cameras on a cable tray above the fulfillment floor',
+      'Row of industrial bullet cameras on a perforated galvanized tray',
+      '24-channel live monitoring of warehouse aisles and packing areas',
+    ],
+    outcome: [
+      'Aisles and packing stations are covered from the overhead tray',
+      'One 24-channel display shows the live floor without switching recorders',
+    ],
+    image: PHOTO.dualBullet.src,
+    imageAlt: PHOTO.dualBullet.alt,
+    gallery: [PHOTO.dualBullet.src, PHOTO.cableTray.src, PHOTO.monitoring24.src],
+    publishedAt: '2026-12-08',
+  },
+  {
+    slug: 'structured-poe-nvr-command-center',
+    title: 'Structured PoE network racks and NVR command center',
+    category: 'cctv',
+    serviceSlug: '/cctv-installation',
+    area: 'Pune',
+    city: 'Pune',
+    locationLabel: 'Structured network rack & NVR command center · Pune',
+    propertyType: 'Infrastructure — PoE rack & NVR command center',
+    summary:
+      'Structured PoE racks and an NVR command center: 24-port PoE switches, cable managers, patch cabling, PDUs, and live CCTV monitoring displays.',
+    problem:
+      'Commercial and warehouse CCTV systems fail early when power, switching, and recording are left as a loose pile of adapters. These sites needed tidy, serviceable racks.',
+    solution:
+      'Smaller commercial installs use a lockable wall cabinet with a PoE switch, a PDU, and a network video recorder. The fulfillment warehouse uses a larger wall rack with dual 24-port PoE switches, horizontal cable managers, and dressed patch leads, plus a pair of wall cabinets beside live monitoring displays.',
+    servicesUsed: ['CCTV Installation', 'Structured cabling', 'NVR setup'],
+    scopeBullets: [
+      'Commercial wall cabinet with PoE switch, PDU, and network video recorder',
+      'Enterprise rack with dual 24-port PoE switches and horizontal cable managers',
+      'Structured patch cabling dressed back to the switches',
+      'Dual command-center cabinets with live monitoring displays',
+    ],
+    outcome: [
+      'PoE, power, and recording sit in lockable wall cabinets',
+      'Patch leads run through cable managers instead of hanging loose',
+      'Live views are available directly under the command-center racks',
+    ],
+    image: PHOTO.commandCenter.src,
+    imageAlt: PHOTO.commandCenter.alt,
+    gallery: [
+      PHOTO.commandCenter.src,
+      PHOTO.enterpriseRack.src,
+      PHOTO.commercialRack.src,
+      PHOTO.monitoring24.src,
+    ],
+    publishedAt: '2026-12-08',
+  },
+  {
+    slug: 'addressable-fire-alarm-life-safety',
+    title: 'Addressable fire alarm and commercial life safety',
+    category: 'fire-alarm',
+    serviceSlug: '/fire-alarm-systems',
+    area: 'Pune',
+    city: 'Pune',
+    locationLabel: 'Addressable fire alarm & life safety · Pune',
+    propertyType: 'Life safety — Addressable fire alarm',
+    summary:
+      'Analogue addressable fire alarm control panel showing system healthy, plus ceiling fire protection beside a commercial kitchen CCTV camera.',
+    problem:
+      'Commercial sites need a fire alarm panel that identifies device status clearly, and kitchens need suppression at the hood as well as a camera on that ceiling.',
+    solution:
+      'An analogue addressable fire alarm control panel was commissioned with mains power on and a system-healthy display. In the commercial kitchen, an automatic ceiling extinguisher is mounted with the exhaust hood and a dome CCTV camera.',
+    servicesUsed: ['Fire Alarm Systems', 'CCTV Installation'],
+    scopeBullets: [
+      'Analogue addressable fire alarm control panel',
+      'Panel left displaying a system-healthy status with mains indication',
+      'Automatic ceiling fire extinguisher at a commercial kitchen hood',
+      'Dome CCTV camera sharing that kitchen ceiling',
+    ],
+    outcome: [
+      'The addressable panel powers up and reports a healthy system',
+      'Kitchen hood, extinguisher, and camera are planned as one ceiling',
+    ],
+    image: PHOTO.firePanel.src,
+    imageAlt: PHOTO.firePanel.alt,
+    gallery: [PHOTO.firePanel.src, PHOTO.kitchen.src],
+    publishedAt: '2026-12-08',
+  },
   {
     slug: 'cctv-3bhk-wagholi',
     title: '8-camera CCTV install for a 3 BHK in Wagholi',

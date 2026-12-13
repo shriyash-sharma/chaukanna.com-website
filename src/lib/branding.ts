@@ -53,12 +53,15 @@ export const BRAND_ASSETS = {
   },
 } as const;
 
-/** Image used for Open Graph / Twitter cards / social sharing previews. */
+/**
+ * Default Open Graph / Twitter card. A real installation photo at 1200×630.
+ * Pages with a more specific subject pass their own image via buildMetadata().
+ */
 export const SOCIAL_SHARE_IMAGE = {
-  url: BRAND_ASSETS.png[1024],
-  width: 1024,
-  height: 1024,
-  alt: `${SITE.legalName} logo`,
+  url: '/og/specialty-cafe-cctv-installation.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Two-level specialty café with discreet ceiling and mezzanine dome CCTV cameras, installed by Chaukanna in Pune',
 } as const;
 
 /** Logo URL used inside schema.org structured data (absolute). */

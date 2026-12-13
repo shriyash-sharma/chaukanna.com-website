@@ -1,13 +1,23 @@
 import { Metadata } from 'next';
 import { CheckCircle, Flame, Shield, AlertTriangle, Phone } from 'lucide-react';
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import InstallationGallery from '@/components/InstallationGallery';
 import { buildMetadata } from '@/lib/seo';
+import { FIRE_SAFETY_PHOTOS, OG_IMAGES, getInstallationSection } from '@/data/installations';
+
+const fireSection = getInstallationSection('fire');
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Fire Alarm Systems Installation in Pune - Professional Fire Safety Solutions',
-  description: 'Professional fire alarm system installation in Pune. Smoke detectors, heat sensors, manual call points, and emergency lighting. Compliance with fire safety standards.',
-  keywords: 'fire alarm systems Pune, fire safety installation, smoke detectors, heat sensors, emergency lighting, fire compliance',
+  title: 'Addressable Fire Alarm and Life Safety Installation in Pune',
+  description:
+    'Addressable and conventional fire alarm installation in Pune: control panels, smoke and heat detectors, call points, and commercial kitchen fire protection for cafés, offices, and warehouses.',
+  keywords:
+    'addressable fire alarm Pune, fire alarm control panel, analogue addressable fire alarm, commercial kitchen fire extinguisher, smoke detector installation, fire safety Pune',
   path: '/fire-alarm-systems',
+  image: OG_IMAGES.fire.src,
+  imageAlt: OG_IMAGES.fire.alt,
+  imageWidth: OG_IMAGES.fire.width,
+  imageHeight: OG_IMAGES.fire.height,
 });
 
 export default function FireAlarmSystemsPage() {
@@ -124,6 +134,26 @@ export default function FireAlarmSystemsPage() {
           </div>
         </div>
       </section>
+
+      <InstallationGallery
+        intro={{
+          title: 'Commercial fire alarm and life safety',
+          description:
+            'An analogue addressable control panel commissioned to a healthy status, and ceiling fire protection fitted with the kitchen exhaust hood and CCTV camera.',
+        }}
+        sections={[
+          {
+            ...fireSection,
+            photos: FIRE_SAFETY_PHOTOS,
+          },
+        ]}
+        schema={{
+          name: 'Commercial fire alarm and life-safety gallery',
+          description:
+            'Addressable fire alarm control panel and commercial kitchen ceiling fire extinguisher installed with CCTV by Chaukanna in Pune.',
+          path: '/fire-alarm-systems',
+        }}
+      />
 
       {/* Features Section */}
       <section className="py-20 bg-white">
@@ -274,7 +304,7 @@ export default function FireAlarmSystemsPage() {
             Protect Your Property Today
           </h2>
           <p className="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
-            Don't wait for a fire emergency. Get a free fire safety assessment and quote for your property.
+            Don&apos;t wait for a fire emergency. Get a free fire safety assessment and quote for your property.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

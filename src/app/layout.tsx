@@ -77,7 +77,14 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${SITE.name} - ${SITE.tagline} in Pune`,
     description: SITE.shortDescription,
-    images: [SOCIAL_SHARE_IMAGE.url],
+    images: [
+      {
+        url: SOCIAL_SHARE_IMAGE.url,
+        alt: SOCIAL_SHARE_IMAGE.alt,
+        width: SOCIAL_SHARE_IMAGE.width,
+        height: SOCIAL_SHARE_IMAGE.height,
+      },
+    ],
   },
   robots: {
     index: true,

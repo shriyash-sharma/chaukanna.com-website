@@ -25,7 +25,7 @@ export async function submitContactForm(formData: {
   }
 }
 
-export async function logInteraction(type: 'whatsapp' | 'call' | 'email', details?: any) {
+export async function logInteraction(type: 'whatsapp' | 'call' | 'email', details?: unknown) {
   try {
     const { data, error } = await supabase
       .from('click_logs')
