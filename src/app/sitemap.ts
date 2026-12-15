@@ -77,6 +77,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.publishedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
+    ...(post.image.startsWith('/installations/')
+      ? { images: [`${SITE.url}${post.image}`] }
+      : {}),
   }));
 
   const pageImages: Record<string, string[]> = {

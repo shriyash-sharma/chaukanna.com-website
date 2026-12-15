@@ -341,23 +341,15 @@ export default function HomePage() {
                   key={service.id}
                   className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
                 >
-                  <div className="relative aspect-[4/3] bg-gradient-to-br from-orange-100 to-orange-200">
-                    {SERVICE_CARD_IMAGES[service.id] ? (
-                      <Image
-                        src={SERVICE_CARD_IMAGES[service.id].src}
-                        alt={SERVICE_CARD_IMAGES[service.id].alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-14 h-14 sm:w-16 sm:h-16 bg-orange-600 rounded-full flex items-center justify-center">
-                          <span className="text-white font-bold text-xl">C</span>
-                        </div>
-                      </div>
-                    )}
+                  <div className="relative aspect-[4/3] bg-gray-100">
+                    <Image
+                      src={SERVICE_CARD_IMAGES[service.id].src}
+                      alt={SERVICE_CARD_IMAGES[service.id].alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                      loading="lazy"
+                    />
                   </div>
                   <div className="p-5 sm:p-6">
                     <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">

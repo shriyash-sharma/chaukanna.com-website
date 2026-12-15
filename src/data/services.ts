@@ -64,7 +64,7 @@ export const services: Service[] = [
       'Multi-location Support'
     ],
     price: 'Starting from ₹8,000',
-    image: '/images/biometric.jpg'
+    image: SERVICE_CARD_IMAGES['biometric-attendance'].src
   },
   {
     id: 'repair-maintenance',
@@ -80,7 +80,7 @@ export const services: Service[] = [
       'Same-day Service Available'
     ],
     price: 'Starting from ₹500',
-    image: '/images/repair.jpg'
+    image: SERVICE_CARD_IMAGES['repair-maintenance'].src
   },
   {
     id: 'video-door-phone',
@@ -96,7 +96,7 @@ export const services: Service[] = [
       'Remote Door Unlocking'
     ],
     price: 'Starting from ₹12,000',
-    image: '/images/video-door.jpg'
+    image: SERVICE_CARD_IMAGES['video-door-phone'].src
   },
   {
     id: 'smart-home-automation',
@@ -112,7 +112,7 @@ export const services: Service[] = [
       'Mobile App Control'
     ],
     price: 'Starting from ₹50,000',
-    image: '/images/smart-home.jpg'
+    image: SERVICE_CARD_IMAGES['smart-home-automation'].src
   },
   {
     id: 'access-control-systems',
@@ -128,7 +128,7 @@ export const services: Service[] = [
       'Integration with CCTV'
     ],
     price: 'Starting from ₹20,000',
-    image: '/images/access-control.jpg'
+    image: SERVICE_CARD_IMAGES['access-control-systems'].src
   },
   {
     id: 'public-address-systems',
@@ -144,6 +144,6 @@ export const services: Service[] = [
       'Wireless Microphone Support'
     ],
     price: 'Starting from ₹30,000',
-    image: '/images/pa-system.jpg'
+    image: SERVICE_CARD_IMAGES['public-address-systems'].src
   }
 ];

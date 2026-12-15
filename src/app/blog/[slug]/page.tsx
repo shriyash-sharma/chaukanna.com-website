@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, User, ArrowLeft, ArrowRight, Share2 } from 'lucide-react';
 import { getBlogPostBySlug, getRelatedPosts, getAllBlogPosts } from '@/data/blogPosts';
+import { getInstallationPhoto } from '@/data/installations';
 import PageTracker from '@/components/PageTracker';
 
 interface BlogPostPageProps {
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     };
   }
 
+  const cover = getInstallationPhoto(post.image);
   return {
     title: post.seoTitle || post.title,
     description: post.seoDescription || post.excerpt,
@@ -33,6 +35,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       publishedTime: post.publishedAt,
       authors: [post.author],
       tags: post.tags,
+      images: cover
+        ? [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }]
+        : undefined,
     },
   };
 }
@@ -46,6 +51,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const relatedPosts = getRelatedPosts(slug, 3);
+  const cover = getInstallationPhoto(post.image);
 
   return (
     <div className="min-h-screen bg-white">
@@ -101,6 +107,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </section>
 
+      {cover && (
+        <div className="container mx-auto px-4 -mt-10 max-w-4xl">
+          <figure>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100">
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                fill
+                priority
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-sm text-gray-600">{cover.caption}</figcaption>
+          </figure>
+        </div>
+      )}
+
       {/* Article Content */}
       <section className="py-20">
         <div className="container mx-auto px-4">
@@ -153,10 +177,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {relatedPosts.map((relatedPost) => (
                   <article key={relatedPost.id} className="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
-                    <div className="h-32 bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg flex items-center justify-center mb-4">
-                      <div className="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center">
-                        <span className="text-white font-bold">B</span>
-                      </div>
+                    <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 mb-4">
+                      <Image
+                        src={relatedPost.image}
+                        alt={getInstallationPhoto(relatedPost.image)?.alt ?? relatedPost.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                        loading="lazy"
+                      />
                     </div>
                     
                     <div className="mb-2">

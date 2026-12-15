@@ -242,11 +242,57 @@ export const OG_IMAGES = {
   },
 } as const satisfies Record<string, OgImage>;
 
-/** Homepage service-card photos. Keys match `services.ts` ids. */
+/** Service-card photos. Keys match `services.ts` ids. */
 export const SERVICE_CARD_IMAGES: Record<string, InstallationPhoto> = {
   'cctv-installation': PHOTO.twoLevel,
   'cctv-amc': PHOTO.monitoring24,
   'fire-alarm-systems': PHOTO.firePanel,
+  'biometric-attendance': PHOTO.cornerDome,
+  'repair-maintenance': PHOTO.commandCenter,
+  'video-door-phone': PHOTO.storefront,
+  'smart-home-automation': PHOTO.ceilingDome,
+  'access-control-systems': PHOTO.commercialRack,
+  'public-address-systems': PHOTO.twoLevel,
+};
+
+/**
+ * Cover photo for a service name already used on location and catalogue pages.
+ * Falls back to a general commercial CCTV install when the topic has no closer frame.
+ */
+export function photoForServiceLabel(service: string): InstallationPhoto {
+  const label = service.toLowerCase();
+  if (label.includes('fire')) return PHOTO.firePanel;
+  if (label.includes('biometric')) return PHOTO.cornerDome;
+  if (label.includes('access')) return PHOTO.commercialRack;
+  if (label.includes('door')) return PHOTO.storefront;
+  if (label.includes('smart')) return PHOTO.ceilingDome;
+  if (label.includes('repair') || label.includes('maintenance') || label.includes('amc')) {
+    return PHOTO.monitoring24;
+  }
+  if (label.includes('address') || label.includes('public')) return PHOTO.twoLevel;
+  return PHOTO.dualBullet;
+}
+
+/** Blog cover photos, keyed by post slug. */
+export const BLOG_COVERS: Record<string, InstallationPhoto> = {
+  'best-cctv-cameras-pune-2025': PHOTO.ceilingDome,
+  'cctv-benefits-apartments-societies': PHOTO.monitoring24,
+  'cctv-installation-cost-pune-2026': PHOTO.storefront,
+  'dvr-vs-nvr-which-to-buy': PHOTO.commercialRack,
+  'cctv-for-shops-pune': PHOTO.counterDome,
+  'cctv-for-housing-societies-pune': PHOTO.commandCenter,
+  'cctv-storage-calculator': PHOTO.enterpriseRack,
+  'cctv-laws-india-2026': PHOTO.storefront,
+  'fire-alarm-installation-cost-pune': PHOTO.firePanel,
+  'smart-home-automation-cost-pune': PHOTO.ceilingDome,
+  'biometric-attendance-system-guide': PHOTO.cornerDome,
+  'access-control-system-guide': PHOTO.commercialRack,
+  'cctv-buying-guide-india-2026': PHOTO.cableTray,
+  'cctv-maintenance-guide': PHOTO.monitoring24,
+  'security-checklist-for-businesses-pune': PHOTO.dualBullet,
+  'video-door-phone-buying-guide': PHOTO.storefront,
+  'cctv-installation-process-explained': PHOTO.cableTray,
+  'best-cctv-brands-india-2026': PHOTO.dualBullet,
 };
 
 const PROJECT_OG: Record<string, OgImage> = {
@@ -261,8 +307,11 @@ export function projectOgImage(slug: string): OgImage | undefined {
 }
 
 export function serviceSchemaImage(slug: string): string | undefined {
-  if (slug === '/cctv-installation') return PHOTO.dualBullet.src;
-  if (slug === '/cctv-amc') return PHOTO.monitoring24.src;
-  if (slug === '/fire-alarm-systems') return PHOTO.firePanel.src;
+  const id = slug.replace(/^\//, '');
+  if (SERVICE_CARD_IMAGES[id]) return SERVICE_CARD_IMAGES[id].src;
+  if (id.startsWith('cctv-installation')) return PHOTO.dualBullet.src;
+  if (id.includes('fire-alarm')) return PHOTO.firePanel.src;
+  if (id.includes('biometric')) return PHOTO.cornerDome.src;
+  if (id.includes('access-control')) return PHOTO.commercialRack.src;
   return undefined;
 }
