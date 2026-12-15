@@ -1,7 +1,9 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 import { services } from '@/data/services';
+import { SERVICE_CARD_IMAGES } from '@/data/installations';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
@@ -35,10 +37,15 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service) => (
               <div key={service.id} className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                <div className="h-48 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
-                  <div className="w-20 h-20 bg-orange-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-2xl">C</span>
-                  </div>
+                <div className="relative aspect-[4/3] bg-gray-100">
+                  <Image
+                    src={SERVICE_CARD_IMAGES[service.id].src}
+                    alt={SERVICE_CARD_IMAGES[service.id].alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="p-6">
                   <h3 className="text-2xl font-semibold text-gray-900 mb-3">{service.title}</h3>

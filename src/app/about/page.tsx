@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import { CheckCircle, Award, Users, Clock, Shield, Target } from 'lucide-react';
 import { buildMetadata } from '@/lib/seo';
+import { PHOTO } from '@/data/installations';
 
 export const metadata: Metadata = buildMetadata({
   title: 'About Us - Chaukanna By Shri CCTV & Home Automation Services Services in Pune',
@@ -46,26 +47,30 @@ export default function AboutPage() {
       name: 'Rajesh Kumar',
       position: 'Founder & CEO',
       experience: '8+ years in security systems',
-      expertise: 'CCTV Installation, System Design'
+      expertise: 'CCTV Installation, System Design',
+      photo: PHOTO.dualBullet,
     },
     {
       name: 'Priya Sharma',
       position: 'Technical Director',
       experience: '6+ years in automation',
-      expertise: 'Home Automation, Smart Systems'
+      expertise: 'Home Automation, Smart Systems',
+      photo: PHOTO.ceilingDome,
     },
     {
       name: 'Amit Patel',
       position: 'Service Manager',
       experience: '8+ years in maintenance',
-      expertise: 'AMC Services, Repairs'
+      expertise: 'AMC Services, Repairs',
+      photo: PHOTO.commandCenter,
     },
     {
       name: 'Sneha Desai',
       position: 'Customer Success',
       experience: '4+ years in customer service',
-      expertise: 'Client Relations, Support'
-    }
+      expertise: 'Client Relations, Support',
+      photo: PHOTO.storefront,
+    },
   ];
 
   return (
@@ -189,16 +194,23 @@ export default function AboutPage() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {team.map((member, index) => (
-              <div key={index} className="bg-gray-50 rounded-xl p-6 text-center">
-                <div className="w-20 h-20 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white font-bold text-2xl">
-                    {member.name.split(' ').map(n => n[0]).join('')}
-                  </span>
+              <div key={index} className="bg-gray-50 rounded-xl overflow-hidden text-center">
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src={member.photo.src}
+                    alt={member.photo.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                    className="object-cover"
+                    loading="lazy"
+                  />
                 </div>
+                <div className="p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">{member.name}</h3>
                 <p className="text-orange-600 font-medium mb-2">{member.position}</p>
                 <p className="text-sm text-gray-600 mb-2">{member.experience}</p>
                 <p className="text-sm text-gray-500">{member.expertise}</p>
+                </div>
               </div>
             ))}
           </div>

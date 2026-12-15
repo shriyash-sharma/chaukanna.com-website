@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { getAllBlogPosts } from '@/data/blogPosts';
+import { getInstallationPhoto, SERVICE_CARD_IMAGES } from '@/data/installations';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
@@ -38,10 +39,15 @@ export default function BlogPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post) => (
               <article key={post.id} className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                <div className="h-48 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
-                  <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-xl">B</span>
-                  </div>
+                <div className="relative aspect-[4/3] bg-gray-100">
+                  <Image
+                    src={post.image}
+                    alt={getInstallationPhoto(post.image)?.alt ?? post.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="p-6">
                   <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
@@ -106,70 +112,82 @@ export default function BlogPage() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-8 text-center">
-              <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">C</span>
+            <div className="bg-white rounded-xl overflow-hidden border border-orange-100 text-center">
+              <div className="relative aspect-[4/3]">
+                <Image src={SERVICE_CARD_IMAGES['cctv-installation'].src} alt={SERVICE_CARD_IMAGES['cctv-installation'].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
               </div>
+              <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">CCTV Installation</h3>
               <p className="text-gray-600 mb-4">Guides on camera selection, installation, and maintenance</p>
               <Link href="/cctv-installation" className="text-orange-600 hover:text-orange-700 font-medium">
                 View Service →
               </Link>
+              </div>
             </div>
             
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 text-center">
-              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">A</span>
+            <div className="bg-white rounded-xl overflow-hidden border border-orange-100 text-center">
+              <div className="relative aspect-[4/3]">
+                <Image src={SERVICE_CARD_IMAGES['cctv-amc'].src} alt={SERVICE_CARD_IMAGES['cctv-amc'].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
               </div>
+              <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">CCTV AMC</h3>
               <p className="text-gray-600 mb-4">Maintenance tips and AMC benefits</p>
-              <Link href="/cctv-amc" className="text-blue-600 hover:text-blue-700 font-medium">
+              <Link href="/cctv-amc" className="text-orange-600 hover:text-orange-700 font-medium">
                 View Service →
               </Link>
+              </div>
             </div>
             
-            <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 text-center">
-              <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">F</span>
+            <div className="bg-white rounded-xl overflow-hidden border border-orange-100 text-center">
+              <div className="relative aspect-[4/3]">
+                <Image src={SERVICE_CARD_IMAGES['fire-alarm-systems'].src} alt={SERVICE_CARD_IMAGES['fire-alarm-systems'].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
               </div>
+              <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Fire Alarm Systems</h3>
               <p className="text-gray-600 mb-4">Fire safety and alarm system guides</p>
-              <Link href="/fire-alarm-systems" className="text-green-600 hover:text-green-700 font-medium">
+              <Link href="/fire-alarm-systems" className="text-orange-600 hover:text-orange-700 font-medium">
                 View Service →
               </Link>
+              </div>
             </div>
             
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 text-center">
-              <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">B</span>
+            <div className="bg-white rounded-xl overflow-hidden border border-orange-100 text-center">
+              <div className="relative aspect-[4/3]">
+                <Image src={SERVICE_CARD_IMAGES['biometric-attendance'].src} alt={SERVICE_CARD_IMAGES['biometric-attendance'].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
               </div>
+              <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Biometric Systems</h3>
               <p className="text-gray-600 mb-4">Attendance and access control solutions</p>
-              <Link href="/biometric-attendance" className="text-purple-600 hover:text-purple-700 font-medium">
+              <Link href="/biometric-attendance" className="text-orange-600 hover:text-orange-700 font-medium">
                 View Service →
               </Link>
+              </div>
             </div>
             
-            <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-8 text-center">
-              <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">S</span>
+            <div className="bg-white rounded-xl overflow-hidden border border-orange-100 text-center">
+              <div className="relative aspect-[4/3]">
+                <Image src={SERVICE_CARD_IMAGES['smart-home-automation'].src} alt={SERVICE_CARD_IMAGES['smart-home-automation'].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
               </div>
+              <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Smart Home</h3>
               <p className="text-gray-600 mb-4">Home automation and smart technology</p>
-              <Link href="/smart-home-automation" className="text-red-600 hover:text-red-700 font-medium">
+              <Link href="/smart-home-automation" className="text-orange-600 hover:text-orange-700 font-medium">
                 View Service →
               </Link>
+              </div>
             </div>
             
-            <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl p-8 text-center">
-              <div className="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">R</span>
+            <div className="bg-white rounded-xl overflow-hidden border border-orange-100 text-center">
+              <div className="relative aspect-[4/3]">
+                <Image src={SERVICE_CARD_IMAGES['repair-maintenance'].src} alt={SERVICE_CARD_IMAGES['repair-maintenance'].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
               </div>
+              <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Repair & Maintenance</h3>
               <p className="text-gray-600 mb-4">Troubleshooting and maintenance guides</p>
-              <Link href="/repair-maintenance" className="text-indigo-600 hover:text-indigo-700 font-medium">
+              <Link href="/repair-maintenance" className="text-orange-600 hover:text-orange-700 font-medium">
                 View Service →
               </Link>
+              </div>
             </div>
           </div>
         </div>

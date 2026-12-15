@@ -2,8 +2,8 @@
  * Project showcase data.
  *
  * Photographed installs are labelled by industry only. Do not add customer
- * names, personal names, or street addresses. Older written case notes still
- * use the brand placeholder until a matching photo exists.
+ * names, personal names, or street addresses. Written case notes reuse the
+ * closest real installation photo when a dedicated frame does not exist.
  */
 
 import { PHOTO } from '@/data/installations';
@@ -50,8 +50,6 @@ export const PROJECT_PLACEHOLDER_IMAGE = '/icons/chaukanna-1024x1024.png';
 export function isPlaceholderImage(src: string): boolean {
   return src === PROJECT_PLACEHOLDER_IMAGE;
 }
-
-const IMG = PROJECT_PLACEHOLDER_IMAGE;
 
 export function projectLocationLabel(project: Pick<Project, 'locationLabel' | 'area' | 'city'>): string {
   return project.locationLabel ?? `${project.area}, ${project.city}`;
@@ -232,7 +230,8 @@ export const PROJECTS: Project[] = [
       'Push notifications for any after-9 PM motion at the gate',
       'Customer cancelled their separate guard-rounds because of clearer visibility',
     ],
-    image: IMG,
+    image: PHOTO.ceilingDome.src,
+    imageAlt: PHOTO.ceilingDome.alt,
     publishedAt: '2026-03-12',
   },
   {
@@ -260,7 +259,8 @@ export const PROJECTS: Project[] = [
       'Owner now reviews end-of-day playback in 5 minutes from home',
       '30-day rolling retention',
     ],
-    image: IMG,
+    image: PHOTO.counterDome.src,
+    imageAlt: PHOTO.counterDome.alt,
     publishedAt: '2026-02-22',
   },
   {
@@ -288,7 +288,8 @@ export const PROJECTS: Project[] = [
       'Number-plate captures verified at 2 m/s vehicle speed',
       'Single NVR room consolidates all 4 blocks',
     ],
-    image: IMG,
+    image: PHOTO.commandCenter.src,
+    imageAlt: PHOTO.commandCenter.alt,
     publishedAt: '2026-01-30',
   },
   {
@@ -314,7 +315,8 @@ export const PROJECTS: Project[] = [
       'Cleared ISO audit on first attempt',
       'Door + camera events linked in a single audit timeline',
     ],
-    image: IMG,
+    image: PHOTO.cornerDome.src,
+    imageAlt: PHOTO.cornerDome.alt,
     publishedAt: '2026-01-14',
   },
   {
@@ -341,7 +343,8 @@ export const PROJECTS: Project[] = [
       'Fire NOC cleared on first inspection',
       'Drill response time reduced from 8 min to under 4 min',
     ],
-    image: IMG,
+    image: PHOTO.firePanel.src,
+    imageAlt: PHOTO.firePanel.alt,
     publishedAt: '2025-12-18',
   },
   {
@@ -369,7 +372,8 @@ export const PROJECTS: Project[] = [
       'Insurance premium reduced 8% on renewal',
       'Quarterly drill log maintained',
     ],
-    image: IMG,
+    image: PHOTO.kitchen.src,
+    imageAlt: PHOTO.kitchen.alt,
     publishedAt: '2025-11-25',
   },
   {
@@ -395,7 +399,8 @@ export const PROJECTS: Project[] = [
       'Proxy attendance eliminated',
       'HR saves ~6 hours/week in reconciliation',
     ],
-    image: IMG,
+    image: PHOTO.cornerDome.src,
+    imageAlt: PHOTO.cornerDome.alt,
     publishedAt: '2025-11-10',
   },
   {
@@ -421,7 +426,8 @@ export const PROJECTS: Project[] = [
       'Parent satisfaction improved at next PTA',
       'Zero attendance disputes for two consecutive quarters',
     ],
-    image: IMG,
+    image: PHOTO.mezzanine.src,
+    imageAlt: PHOTO.mezzanine.alt,
     publishedAt: '2025-10-28',
   },
   {
@@ -448,7 +454,8 @@ export const PROJECTS: Project[] = [
       'Couple now controls full home before reaching the door',
       'Lighting bill down ~14% due to scheduled-off scenes',
     ],
-    image: IMG,
+    image: PHOTO.ceilingDome.src,
+    imageAlt: PHOTO.ceilingDome.alt,
     publishedAt: '2025-10-12',
   },
   {
@@ -475,7 +482,8 @@ export const PROJECTS: Project[] = [
       'Single-app control across home, gate and garden',
       'Owner travels confidently for 2+ weeks at a time',
     ],
-    image: IMG,
+    image: PHOTO.twoLevel.src,
+    imageAlt: PHOTO.twoLevel.alt,
     publishedAt: '2025-09-22',
   },
   {
@@ -502,7 +510,8 @@ export const PROJECTS: Project[] = [
       'Eliminated all physical keys',
       'Tenant audit reports delivered in 1 click',
     ],
-    image: IMG,
+    image: PHOTO.enterpriseRack.src,
+    imageAlt: PHOTO.enterpriseRack.alt,
     publishedAt: '2025-09-08',
   },
   {
@@ -529,7 +538,8 @@ export const PROJECTS: Project[] = [
       'Tight audit trail for SOC2 readiness',
       'Zero unauthorised entries in 6 months of operation',
     ],
-    image: IMG,
+    image: PHOTO.commercialRack.src,
+    imageAlt: PHOTO.commercialRack.alt,
     publishedAt: '2025-08-20',
   },
 ];

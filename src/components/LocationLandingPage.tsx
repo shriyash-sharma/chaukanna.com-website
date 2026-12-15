@@ -10,7 +10,7 @@ import {
   buildServiceSchema,
   buildBreadcrumbSchema,
 } from '@/lib/seo';
-import { BRAND_ASSETS, SITE } from '@/lib/branding';
+import { photoForServiceLabel } from '@/data/installations';
 import CTAButtons from '@/components/CTAButtons';
 import FAQ from '@/components/FAQ';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -27,11 +27,16 @@ export function buildLocationMetadata(slug: string): Metadata {
   const title = `${loc.service} in ${loc.city} | Free Quote | Chaukanna`;
   const description = `Professional ${loc.service.toLowerCase()} in ${loc.fullName}. Same-day service, genuine equipment, free site survey. Call +91 88886 96046 or get a WhatsApp quote in 60 seconds.`;
 
+  const cover = photoForServiceLabel(loc.service);
   return buildMetadata({
     title,
     description,
     path: loc.slug,
     keywords: `${loc.service} ${loc.city}, ${loc.service} ${loc.fullName}, ${loc.service.toLowerCase()} near me, security system ${loc.city}`,
+    image: cover.src,
+    imageAlt: cover.alt,
+    imageWidth: cover.width,
+    imageHeight: cover.height,
   });
 }
 
@@ -44,11 +49,13 @@ export default function LocationLandingPage({ slug }: { slug: string }) {
     { name: `${loc.service} in ${loc.city}`, path: loc.slug },
   ];
 
+  const cover = photoForServiceLabel(loc.service);
   const serviceSchema = buildServiceSchema({
     name: `${loc.service} in ${loc.city}`,
     description: loc.intro.split('\n')[0],
     slug: loc.slug,
     serviceType: loc.service,
+    image: cover.src,
   });
 
   return (
@@ -90,15 +97,20 @@ export default function LocationLandingPage({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="hidden lg:block">
-              <div className="bg-white rounded-2xl shadow-xl p-6">
-                <Image
-                  src={BRAND_ASSETS.logoSvg}
-                  alt={`${SITE.legalName} logo`}
-                  width={80}
-                  height={80}
-                />
-                <h2 className="text-xl font-bold text-gray-900 mt-3 mb-2">
+            <div>
+              <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src={cover.src}
+                    alt={cover.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+                <div className="p-6">
+                <h2 className="text-xl font-bold text-gray-900 mb-2">
                   Why customers in {loc.city} choose Chaukanna
                 </h2>
                 <ul className="space-y-2">
@@ -109,6 +121,7 @@ export default function LocationLandingPage({ slug }: { slug: string }) {
                     </li>
                   ))}
                 </ul>
+                </div>
               </div>
             </div>
           </div>
