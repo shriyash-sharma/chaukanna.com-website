@@ -14,6 +14,7 @@ import {
   GOOGLE_PROFILE_URL,
   GOOGLE_RATING,
 } from './branding';
+import { INSTALLATION_SECTIONS } from '../data/installations';
 
 type BuildMetadataInput = {
   title: string;
@@ -21,6 +22,9 @@ type BuildMetadataInput = {
   path: string; // e.g. "/cctv-installation"
   keywords?: string;
   image?: string; // absolute or root-relative
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   type?: 'website' | 'article';
   publishedTime?: string;
   noIndex?: boolean;
@@ -35,6 +39,8 @@ export function abs(path: string): string {
 export function buildMetadata(input: BuildMetadataInput): Metadata {
   const url = abs(input.path);
   const image = input.image ? abs(input.image) : SOCIAL_SHARE_IMAGE.url;
+  const imageWidth = input.imageWidth ?? (input.image ? undefined : SOCIAL_SHARE_IMAGE.width);
+  const imageHeight = input.imageHeight ?? (input.image ? undefined : SOCIAL_SHARE_IMAGE.height);
 
   return {
     title: input.title,
@@ -64,9 +70,9 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
       images: [
         {
           url: image,
-          width: input.image ? 1200 : SOCIAL_SHARE_IMAGE.width,
-          height: input.image ? 630 : SOCIAL_SHARE_IMAGE.height,
-          alt: input.title,
+          ...(imageWidth ? { width: imageWidth } : {}),
+          ...(imageHeight ? { height: imageHeight } : {}),
+          alt: input.imageAlt || input.title,
         },
       ],
       ...(input.type === 'article' && input.publishedTime
@@ -77,7 +83,14 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
       card: 'summary_large_image',
       title: input.title,
       description: input.description,
-      images: [image],
+      images: [
+        {
+          url: image,
+          alt: input.imageAlt || input.title,
+          ...(imageWidth ? { width: imageWidth } : {}),
+          ...(imageHeight ? { height: imageHeight } : {}),
+        },
+      ],
     },
   };
 }
@@ -92,7 +105,10 @@ export const LOCAL_BUSINESS_SCHEMA = {
   '@id': `${SITE.url}/#localbusiness`,
   name: SITE.legalName,
   alternateName: SITE.name,
-  image: STRUCTURED_DATA_LOGO,
+  image: [
+    STRUCTURED_DATA_LOGO,
+    ...INSTALLATION_SECTIONS.map((section) => abs(section.cover.src)),
+  ],
   logo: STRUCTURED_DATA_LOGO,
   url: SITE.url,
   telephone: SITE.phone,
@@ -166,6 +182,7 @@ export function buildServiceSchema(args: {
   description: string;
   slug: string;
   serviceType: string;
+  image?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -176,7 +193,34 @@ export function buildServiceSchema(args: {
     provider: { '@id': `${SITE.url}/#localbusiness` },
     areaServed: { '@type': 'City', name: 'Pune' },
     url: abs(args.slug),
-    image: STRUCTURED_DATA_LOGO,
+    image: args.image ? abs(args.image) : STRUCTURED_DATA_LOGO,
+  };
+}
+
+export function buildImageGallerySchema(args: {
+  name: string;
+  description: string;
+  path: string;
+  images: { src: string; alt: string; caption: string; width: number; height: number }[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: args.name,
+    description: args.description,
+    url: abs(args.path),
+    publisher: { '@id': `${SITE.url}/#localbusiness` },
+    image: args.images.map((img) => ({
+      '@type': 'ImageObject',
+      contentUrl: abs(img.src),
+      url: abs(img.src),
+      name: img.caption,
+      caption: img.caption,
+      description: img.alt,
+      width: img.width,
+      height: img.height,
+      encodingFormat: 'image/jpeg',
+    })),
   };
 }
 

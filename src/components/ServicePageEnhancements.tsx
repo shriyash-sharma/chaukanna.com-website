@@ -4,6 +4,7 @@ import PageTracker from '@/components/PageTracker';
 import { buildServiceSchema, buildFAQSchema } from '@/lib/seo';
 import { getServiceCatalogEntry } from '@/data/serviceCatalog';
 import { getFaqsByTopic } from '@/data/faqs';
+import { serviceSchemaImage } from '@/data/installations';
 
 interface ServicePageEnhancementsProps {
   /** Route slug starting with '/' — e.g. "/cctv-installation". */
@@ -30,6 +31,7 @@ export default function ServicePageEnhancements({
     description: entry.description,
     slug: entry.slug,
     serviceType: entry.serviceType,
+    image: serviceSchemaImage(entry.slug),
   });
 
   return (

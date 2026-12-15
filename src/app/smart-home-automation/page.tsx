@@ -257,16 +257,16 @@ export default function SmartHomeAutomationPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Popular Voice Commands</h3>
               <div className="space-y-4">
                 <div className="bg-gray-50 rounded-lg p-4">
-                  <p className="text-gray-700">"Hey Google, turn on living room lights"</p>
+                  <p className="text-gray-700">&quot;Hey Google, turn on living room lights&quot;</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4">
-                  <p className="text-gray-700">"Alexa, set temperature to 22 degrees"</p>
+                  <p className="text-gray-700">&quot;Alexa, set temperature to 22 degrees&quot;</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4">
-                  <p className="text-gray-700">"Siri, activate movie night scene"</p>
+                  <p className="text-gray-700">&quot;Siri, activate movie night scene&quot;</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4">
-                  <p className="text-gray-700">"Turn off all lights and lock doors"</p>
+                  <p className="text-gray-700">&quot;Turn off all lights and lock doors&quot;</p>
                 </div>
               </div>
             </div>

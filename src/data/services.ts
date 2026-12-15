@@ -1,4 +1,5 @@
 import { Service } from '@/types';
+import { SERVICE_CARD_IMAGES } from '@/data/installations';
 
 export const services: Service[] = [
   {
@@ -15,7 +16,7 @@ export const services: Service[] = [
       '24/7 Technical Support'
     ],
     price: 'Starting from ₹15,000',
-    image: '/images/cctv-installation.jpg'
+    image: SERVICE_CARD_IMAGES['cctv-installation'].src
   },
   {
     id: 'cctv-amc',
@@ -31,7 +32,7 @@ export const services: Service[] = [
       'Replacement of Faulty Parts'
     ],
     price: 'Starting from ₹3,000/year',
-    image: '/images/cctv-amc.jpg'
+    image: SERVICE_CARD_IMAGES['cctv-amc'].src
   },
   {
     id: 'fire-alarm-systems',
@@ -47,7 +48,7 @@ export const services: Service[] = [
       'Emergency Lighting'
     ],
     price: 'Starting from ₹25,000',
-    image: '/images/fire-alarm.jpg'
+    image: SERVICE_CARD_IMAGES['fire-alarm-systems'].src
   },
   {
     id: 'biometric-attendance',

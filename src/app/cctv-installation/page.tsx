@@ -1,15 +1,24 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import { CheckCircle, ArrowRight, Shield, Camera, Smartphone, Clock } from 'lucide-react';
+import { CheckCircle, Camera } from 'lucide-react';
+
 import ServicePageEnhancements from '@/components/ServicePageEnhancements';
+import InstallationGallery from '@/components/InstallationGallery';
 import { buildMetadata } from '@/lib/seo';
+import { INSTALLATION_SECTIONS, OG_IMAGES } from '@/data/installations';
+
+const cctvGallery = INSTALLATION_SECTIONS.filter((section) => section.id !== 'fire');
 
 export const metadata: Metadata = buildMetadata({
-  title: 'CCTV Installation Services in Pune - Professional Camera Setup',
-  description: 'Professional CCTV camera installation services in Pune. HD & 4K cameras, night vision, remote monitoring, mobile app integration. Free consultation & quote.',
-  keywords: 'CCTV installation Pune, security cameras, HD cameras, 4K CCTV, night vision cameras, remote monitoring, mobile app CCTV',
+  title: 'CCTV Installation in Pune for Homes, Cafés, Shops and Warehouses',
+  description:
+    'Commercial and home CCTV installation in Pune: dome and bullet cameras, PoE network racks, NVR recording and 24-channel monitoring for hospitality venues and fulfillment warehouses. Free survey.',
+  keywords:
+    'CCTV installation Pune, commercial CCTV installation, hospitality CCTV, café surveillance, warehouse CCTV system, PoE switch rack, NVR installation, 24 channel CCTV monitoring',
   path: '/cctv-installation',
+  image: OG_IMAGES.warehouse.src,
+  imageAlt: OG_IMAGES.warehouse.alt,
+  imageWidth: OG_IMAGES.warehouse.width,
+  imageHeight: OG_IMAGES.warehouse.height,
 });
 
 export default function CCTVInstallationPage() {
@@ -145,6 +154,21 @@ export default function CCTVInstallationPage() {
           </div>
         </div>
       </section>
+
+      <InstallationGallery
+        intro={{
+          title: 'Commercial CCTV installations',
+          description:
+            'Dome and bullet cameras for specialty cafés and storefronts, overhead coverage for logistics warehouses, and the PoE racks and NVR command centers that keep those systems recording.',
+        }}
+        sections={cctvGallery}
+        schema={{
+          name: 'Commercial CCTV installation gallery',
+          description:
+            'Hospitality and specialty café CCTV, warehouse bullet cameras, structured PoE racks, and NVR monitoring installed by Chaukanna in Pune.',
+          path: '/cctv-installation',
+        }}
+      />
 
       {/* Features Section */}
       <section className="py-20 bg-white">

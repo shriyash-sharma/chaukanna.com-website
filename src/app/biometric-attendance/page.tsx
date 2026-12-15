@@ -31,7 +31,7 @@ export default function BiometricAttendancePage() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl font-bold text-gray-900 mb-8">Coming Soon</h2>
           <p className="text-xl text-gray-600 mb-8">
-            We're working on detailed information for our biometric attendance systems.
+            We&apos;re working on detailed information for our biometric attendance systems.
           </p>
           <a
             href="https://wa.me/917697012040"

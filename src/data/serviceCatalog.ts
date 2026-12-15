@@ -18,7 +18,7 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
     slug: '/cctv-installation',
     name: 'CCTV Installation in Pune',
     description:
-      'Professional CCTV camera installation for homes, shops, offices and societies across Pune. HD, 4K, IP and analog setups with mobile app monitoring.',
+      'Professional CCTV camera installation for homes, specialty cafés, shops, offices, societies and fulfillment warehouses across Pune. Dome and bullet cameras, PoE racks, NVR recording and mobile monitoring.',
     serviceType: 'CCTV Installation',
     faqTopic: 'cctv',
     faqTitle: 'CCTV Installation FAQs',
@@ -36,7 +36,7 @@ export const SERVICE_CATALOG: ServiceCatalogEntry[] = [
     slug: '/fire-alarm-systems',
     name: 'Fire Alarm Systems in Pune',
     description:
-      'Conventional and addressable fire alarm system design, installation, and AMC. Compliant with NBC Part IV and IS 2189 for offices, schools, and warehouses.',
+      'Conventional and analogue addressable fire alarm system design, installation, and AMC. Control panels, smoke and heat detectors, and commercial kitchen fire protection for cafés, offices, schools, and warehouses in Pune.',
     serviceType: 'Fire Alarm Installation',
     faqTopic: 'fire-alarm',
     faqTitle: 'Fire Alarm FAQs',

@@ -8,6 +8,7 @@ import {
   PROJECTS,
   PROJECT_CATEGORIES,
   isPlaceholderImage,
+  projectLocationLabel,
   type ProjectCategory,
 } from '@/data/projects';
 import { trackEvent } from '@/lib/analytics';
@@ -102,7 +103,7 @@ export default function ProjectsExplorer() {
               <div className="aspect-[4/3] bg-gradient-to-br from-orange-100 to-orange-200 relative">
                 <Image
                   src={p.image}
-                  alt={p.title}
+                  alt={p.imageAlt ?? p.title}
                   fill
                   className={
                     isPlaceholderImage(p.image)
@@ -116,7 +117,7 @@ export default function ProjectsExplorer() {
               <div className="p-5">
                 <div className="flex items-center text-xs text-gray-500 mb-2">
                   <MapPin className="w-3.5 h-3.5 mr-1" aria-hidden />
-                  {p.area}, {p.city}
+                  {projectLocationLabel(p)}
                 </div>
                 <h3 className="font-bold text-gray-900 mb-1.5 leading-snug group-hover:text-orange-700 transition-colors">
                   {p.title}

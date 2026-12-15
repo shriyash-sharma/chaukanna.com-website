@@ -136,7 +136,7 @@ export default function CCTVAMCPage() {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">What's Included in Our AMC?</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">What&apos;s Included in Our AMC?</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Comprehensive maintenance services to keep your CCTV system in perfect condition
             </p>

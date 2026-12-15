@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import Script from 'next/script';
 import {
   ArrowRight,
@@ -18,19 +19,24 @@ import {
 } from 'lucide-react';
 import { services } from '@/data/services';
 import { LOCATIONS } from '@/data/locations';
-import { buildMetadata, buildFAQSchema } from '@/lib/seo';
+import { buildMetadata, buildFAQSchema, buildImageGallerySchema } from '@/lib/seo';
 import CTAButtons from '@/components/CTAButtons';
 import EmergencyCTA from '@/components/EmergencyCTA';
 import FAQ from '@/components/FAQ';
 import { SITE, GOOGLE_PROFILE_URL, GOOGLE_RATING } from '@/lib/branding';
+import { INSTALLATION_SECTIONS, OG_IMAGES, SERVICE_CARD_IMAGES } from '@/data/installations';
 
 export const metadata: Metadata = buildMetadata({
   title: 'CCTV, Fire Alarm & Smart Home Automation Services in Pune',
   description:
-    'Chaukanna offers professional CCTV installation, AMC, fire alarm systems, biometric attendance, access control and smart home automation across Pune, Wagholi, Kharadi, Hadapsar, Hinjewadi and PCMC. Free site survey. Same-day install. Transparent pricing.',
+    'CCTV installation for homes, specialty cafés, shops and warehouses in Pune, Wagholi, Kharadi, Hadapsar, Hinjewadi and PCMC. Addressable fire alarms, PoE racks, NVR monitoring, biometric and smart home. Free site survey.',
   path: '/',
   keywords:
-    'CCTV installation Pune, fire alarm system Pune, biometric attendance Pune, smart home automation Pune, access control Pune, CCTV AMC Pune, security systems Pune',
+    'CCTV installation Pune, commercial CCTV installation, hospitality CCTV, warehouse CCTV, PoE network rack, NVR command center, addressable fire alarm Pune, fire alarm system Pune, biometric attendance Pune, smart home automation Pune',
+  image: OG_IMAGES.hospitality.src,
+  imageAlt: OG_IMAGES.hospitality.alt,
+  imageWidth: OG_IMAGES.hospitality.width,
+  imageHeight: OG_IMAGES.hospitality.height,
 });
 
 const homeFaqs = [
@@ -120,6 +126,21 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(buildFAQSchema(homeFaqs)),
+        }}
+      />
+      <Script
+        id="home-installation-gallery-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildImageGallerySchema({
+              name: 'Commercial CCTV and fire-safety installations by Chaukanna',
+              description:
+                'Specialty café CCTV, logistics warehouse cameras, structured PoE racks, and an addressable fire alarm panel installed in Pune.',
+              path: '/',
+              images: INSTALLATION_SECTIONS.map((section) => section.cover),
+            }),
+          ),
         }}
       />
 
@@ -256,6 +277,54 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="py-16 sm:py-20 bg-white border-y border-gray-100" aria-labelledby="installation-highlights-title">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mb-10 sm:mb-12">
+              <h2 id="installation-highlights-title" className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Recent CCTV and fire-safety installations
+              </h2>
+              <p className="text-base sm:text-lg text-gray-700">
+                Real work from specialty cafés, commercial storefronts, logistics warehouses, structured PoE racks, and addressable fire alarm systems. Sites are shown by industry, not by name.
+              </p>
+            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 list-none p-0 m-0">
+              {INSTALLATION_SECTIONS.map((section) => (
+                <li key={section.id}>
+                  <Link
+                    href={`/projects/${section.projectSlug}`}
+                    className="group block bg-gray-50 rounded-xl overflow-hidden border border-gray-100 hover:border-orange-300 hover:shadow-md transition-shadow h-full"
+                  >
+                    <div className="relative aspect-[4/3] bg-gray-100">
+                      <Image
+                        src={section.cover.src}
+                        alt={section.cover.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-bold text-gray-900 mb-1.5 group-hover:text-orange-700 transition-colors">
+                        {section.title}
+                      </h3>
+                      <p className="text-sm text-gray-600 line-clamp-2">{section.description}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Link
+                href="/projects"
+                className="inline-flex items-center text-orange-700 hover:text-orange-800 font-semibold"
+              >
+                Browse the full installation gallery <ArrowRight className="w-4 h-4 ml-1" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Services grid */}
         <section className="py-16 sm:py-20 bg-gray-50">
           <div className="container mx-auto px-4">
@@ -272,10 +341,23 @@ export default function HomePage() {
                   key={service.id}
                   className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
                 >
-                  <div className="h-40 sm:h-48 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 bg-orange-600 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold text-xl">C</span>
-                    </div>
+                  <div className="relative aspect-[4/3] bg-gradient-to-br from-orange-100 to-orange-200">
+                    {SERVICE_CARD_IMAGES[service.id] ? (
+                      <Image
+                        src={SERVICE_CARD_IMAGES[service.id].src}
+                        alt={SERVICE_CARD_IMAGES[service.id].alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 bg-orange-600 rounded-full flex items-center justify-center">
+                          <span className="text-white font-bold text-xl">C</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div className="p-5 sm:p-6">
                     <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">
@@ -383,7 +465,7 @@ export default function HomePage() {
                 <Shield className="w-8 h-8 text-orange-600 mb-3" aria-hidden />
                 <h3 className="text-lg font-bold text-gray-900 mb-2">Our recent projects</h3>
                 <p className="text-sm text-gray-700 mb-3">
-                  Real installations across Pune — homes, shops, societies, offices.
+                  Café, warehouse, PoE rack, and fire-alarm photos, plus earlier home and office notes from Pune.
                 </p>
                 <span className="text-orange-700 font-semibold inline-flex items-center text-sm">
                   See projects <ArrowRight className="w-4 h-4 ml-1" aria-hidden />
